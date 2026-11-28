@@ -1,5 +1,6 @@
 import {roadmap} from './roadmap.js';
 import {authoredLessons,readingSources} from './content/index.js';
+import {withComplementaryExplanations} from './content/interpretations.js';
 const originalLessons=[
  {id:'ledger',title:'Why ledgers exist',chapter:'01 · Financial foundations',description:'Learn why a payment record and a money record are not the same thing.',story:[
  'You run a small neighbourhood bank. Promise asks you to send ₦5,000 to Nelson. You write “successful” on a delivery slip and hand it back.',
@@ -57,12 +58,12 @@ const byId=new Map([...originalLessons,...authoredLessons].map(l=>[l.id,l]));
 export const lessons=roadmap.flatMap(stage=>stage.topics.map(topic=>{
  const lesson=byId.get(topic.lessonId);
  if(!lesson)throw Error(`Missing authored lesson: ${topic.id}`);
- return {...lesson,title:topic.title,topicId:topic.id,stageId:stage.id,
+ return withComplementaryExplanations({...lesson,title:topic.title,topicId:topic.id,stageId:stage.id,
    chapter:`${stage.id} · ${stage.title}`,stageTitle:stage.title,
    description:lesson.description||lesson.why,
    sources:readingSources[stage.id]||[],
    art:lesson.art||`/story-images/${lesson.id}-v2.png`,
- };
+ });
 }));
 // Preserve the existing payment entry point and original assessment chain.
 // New chapters follow roadmap order; reading is open, practice is prerequisite-gated.

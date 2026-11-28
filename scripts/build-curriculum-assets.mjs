@@ -38,6 +38,6 @@ for(const l of lessons.filter(l=>l.art.endsWith('.svg'))){
   await fs.writeFile(new URL(l.artMobile.slice(1),root),mobileSvg);
 }
 const contentFiles=(await fs.readdir(new URL('content/',root))).filter(f=>f.endsWith('.js')).map(f=>'/content/'+f);
-const assets=['/','/index.html','/style.css','/app.js','/progress.js','/runner.js','/curriculum.js','/roadmap.js','/manifest.webmanifest','/icon.svg','/asset-manifest.json',...contentFiles,...lessons.flatMap(l=>[l.art,...l.artMobile?[l.artMobile]:[]])];
+const assets=['/','/index.html','/style.css','/app.js','/explanation-view.js','/progress.js','/runner.js','/curriculum.js','/roadmap.js','/manifest.webmanifest','/icon.svg','/asset-manifest.json',...contentFiles,...lessons.flatMap(l=>[l.art,...l.artMobile?[l.artMobile]:[]])];
 await fs.writeFile(new URL('asset-manifest.json',root),JSON.stringify([...new Set(assets)],null,2)+'\n');
 console.log(`Prepared ${lessons.length} chapter illustrations and ${new Set(assets).size} offline asset entries in ${fileURLToPath(root)}`);

@@ -45,3 +45,34 @@ All 75 topics have authored chapters; none remain story seeds. Reading is open f
 Hosted authentication, central persistence/sync and a genuinely isolated PostgreSQL lab remain unfinished milestones. Hosting alone does not provide these capabilities. All browser labs execute JavaScript models only; cryptography examples explicitly use test fixtures, not production verifiers. Reference implementations are in `tests/reference-solutions.js` and excluded from the offline app manifest.
 
 Run `npm test` after learning-engine changes. Increment the cache name in `sw.js` whenever cached source or active assets change. Consult `README.md` for verified behaviour and limitations.
+
+
+## Instructional Writing Standard — Dual-Layer Explanations
+
+Every important technical concept uses two complementary explanation layers.
+
+**Layer 1 — Technical explanation.** Accurate, professional engineering terminology. Resembles high-quality documentation or textbook language. Preserved as-is; never removed for simplicity.
+
+**Layer 2 — Plain-English interpretation.** Immediately follows the technical explanation. Expresses the same idea accessibly, makes implicit reasoning explicit, connects technical terms to concrete situations, and avoids inaccuracy through oversimplification. Supplements the technical explanation; does not replace it.
+
+Both layers explain the same concept from different levels of abstraction. The plain-English layer helps the learner decode the technical layer. When possible, explicitly connect technical keywords to simpler descriptions.
+
+### Application scope
+
+Apply dual-layer explanations to: concept definitions, story-to-technical transitions, code walkthroughs, terminology introductions, assessment feedback, and explanations of mistakes. Story Mode remains narrative; use dual-layer when introducing or explaining a technical principle within the story.
+
+### Vocabulary building
+
+Introduce professional terminology deliberately and reuse it throughout the curriculum. The learner should become increasingly comfortable reading technical explanations. Never remove the simpler layer merely because the learner has progressed.
+
+### Definition of done for each concept
+
+The learner finishes with two abilities: they can explain the concept naturally in their own words (understanding), and they can recognise, interpret and correctly use its professional terminology (technical fluency).
+
+**Principle: Don't remove complexity from the subject. Build a bridge that makes the complexity understandable.**
+
+## Complementary explanation implementation — 28 November 2026
+
+The dual-layer standard is implemented across all 75 lessons, including the three original payment chapters. Individually authored companion bundles live in `content/interpretations.js` and `content/explanations-*.js`. They cover concept definitions, story transitions, 156 code annotations, 83 vocabulary entries, all 225 answer-choice outcomes and lesson-specific coding guidance. `explanation-view.js` renders technical text first, followed by a visible “In simpler terms” paragraph, and escapes authored and execution output.
+
+Preserve the technical layer and the existing exercise contracts when extending this work. Add a companion bundle for every new lesson, align code interpretations with its annotations, and provide a specific interpretation for each incorrect choice. Curriculum loading rejects missing bundles and annotation-count mismatches; `tests/explanations.test.js` checks coverage, preservation, rendering and feedback. All 16 automated checks pass. The static build and v9 offline cache include the new modules. Desktop, phone, assessment and offline browser checks passed locally; this update has not been deployed to Netlify.

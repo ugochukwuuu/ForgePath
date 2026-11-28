@@ -22,7 +22,13 @@ Open http://localhost:4173. If that port is occupied, set `$env:PORT='4174'` bef
 - Highlighted JavaScript editing with immediate draft saving, tab indentation, Ctrl/Command + Enter, reset and individual test feedback.
 - Mastery requires both reasoning and code checks, in either order. Existing v1 local progress and drafts are retained. The last lesson section and story page resume after reloading.
 - A disposable Web Worker inside an opaque-origin sandboxed iframe. A two-second parent timeout removes the runner, keeping accidental infinite loops off the UI thread. The frame's CSP restricts network access and results are escaped before rendering. Grading rejects mutated input and compares objects independently of property insertion order.
-- Versioned offline caching of all application files, content modules, grading code and active illustrations. `asset-manifest.json` currently contains 169 entries. Only caches prefixed `forgepath-` are retired.
+- Versioned offline caching of all application files, content modules, grading code and active illustrations. `asset-manifest.json` currently contains 174 entries. Only caches prefixed `forgepath-` are retired.
+
+## Complementary explanations
+
+All 75 lessons retain their technical explanation and immediately follow it with a visible “In simpler terms” interpretation. This also covers story-to-engineering transitions, all 156 code annotations, 83 vocabulary entries and feedback for all 225 quiz choices. Incorrect choices explain their particular misconception. Failed coding checks pair the observed result or error with accessible guidance and a lesson-specific reminder; passing feedback explains the limits of the supplied checks.
+
+The companion text is individually authored in `content/interpretations.js` and the three `content/explanations-*.js` modules. `curriculum.js` joins these bundles to the existing lessons, while `explanation-view.js` consistently renders and escapes both layers. Missing lesson bundles or mismatched code-annotation counts fail during curriculum loading. Future chapters need companion text as part of their content, including explanations for each answer choice.
 
 ## Illustrations
 
@@ -38,7 +44,9 @@ After source edits, increment `CACHE` in `sw.js`. Reload to install the new work
 
 ## Verification
 
-`npm test` runs 11 automated checks covering 75 reference solutions against 315 exercise cases, rejection of unchanged starters, lesson completeness, unique stories, prerequisite validity and cycles, progress compatibility, argument mutation, object comparison, allocation invariants and offline asset/dependency coverage. Reference solutions stay in `tests/`, outside the offline manifest and UI. Browser checks verify the new first chapter's grading/unlock, stage-nine reading and project assignments, prerequisite gating and phone diagram layout. With the test server stopped, the app reloaded and opened the previously unvisited final chapter with its mobile diagram. Previous v0.3 checks also covered all three original solutions and infinite-loop recovery.
+`npm test` runs 16 automated checks covering 75 reference solutions against 315 exercise cases, rejection of unchanged starters, lesson completeness, unique stories, prerequisite validity and cycles, progress compatibility, argument mutation, object comparison, allocation invariants and offline asset/dependency coverage. Complementary-explanation checks cover every lesson, all answer outcomes, technical-content preservation, practice guidance and escaped rendering. Reference solutions stay in `tests/`, outside the offline manifest and UI.
+
+Browser verification of the complementary layer covered story transitions, definitions, vocabulary, code annotations, selected misconceptions, syntax errors, failed checks, successful grading and prerequisite unlocking. The phone layout was checked at 390 × 844. After stopping the test server, the app reloaded and opened the previously unvisited original ledger chapter with its new companion text. Earlier checks also covered stage-nine project assignments, prerequisite gating, mobile diagrams and infinite-loop recovery.
 
 ## Still to build
 
@@ -51,3 +59,9 @@ All new labs state their boundaries. Cryptography labs use explicitly named fixt
 ## Authoring
 
 Teaching content lives in `content/`, grouped by stage. `content/author.js` normalises the lesson structure; it does not generate generic lesson prose. `curriculum.js` joins the original and new lessons in roadmap order and assigns prerequisites. After content or concept-label changes, run `npm run build:content`, `npm test`, and increment `CACHE` in `sw.js`. Do not add reference solutions to the application asset list.
+
+## Vercel deployment
+
+Import the GitHub repository into Vercel. The committed `vercel.json` uses the Other/static framework setting, runs the tests and `npm run build`, and publishes `dist/`. No environment variables or runtime server are required for this version. The build copies only declared app assets and the service worker; tests, reference solutions, notes and the local server are excluded. Service-worker update files have explicit revalidation headers.
+
+The hosted version still stores progress in each browser. Hosting does not add authentication or cross-device synchronisation.

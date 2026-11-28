@@ -1,4 +1,4 @@
-const CACHE='forgepath-v8';
+const CACHE='forgepath-v9';
 self.addEventListener('install',e=>e.waitUntil(
   fetch('/asset-manifest.json',{cache:'no-store'}).then(response=>{
     if(!response.ok)throw Error('Offline asset manifest unavailable');
