@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#F8F2E5">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <title>ForgePath — Engineering Academy</title>
+</head>
+<body>
+  <a class="skip-link" href="#view">Skip to learning content</a>
+  <div class="app">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="ForgePath home"><span class="brand-mark">✳</span><span>ForgePath<small>THE ENGINEERING FIELD GUIDE</small></span></a>
+      <nav id="nav" aria-label="Main navigation"></nav>
+      <div class="aside-foot"><p class="sidebar-note">Understand the why.<br>Build the how.</p><span id="offline-status">Preparing offline reading…</span><span id="storage-status">Progress stays on this device</span></div>
+    </aside>
+    <main>
+      <header>
+        <div>
+          <div class="eyebrow" id="subtitle">YOUR ENGINEERING FIELD GUIDE</div>
+          <h1 id="title">Your learning path</h1>
+        </div>
+        <div class="header-tools"><div class="pill" id="progress">0 of 3 labs mastered</div><button id="focus-toggle" hidden>Reading focus</button></div>
+      </header>
+      <section id="view" tabindex="-1"></section>
+    </main>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
