@@ -10,6 +10,8 @@
   "/roadmap.js",
   "/manifest.webmanifest",
   "/icon.svg",
+  "/favicon.ico",
+  "/apple-touch-icon.png",
   "/asset-manifest.json",
   "/content/author.js",
   "/content/backend.js",

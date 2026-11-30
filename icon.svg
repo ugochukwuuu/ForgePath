@@ -1,1 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="28" fill="#101827"/><path d="M64 14 106 64 64 114 22 64Z" fill="none" stroke="#7c9bff" stroke-width="10"/><path d="m45 64 14 14 27-30" fill="none" stroke="#69dfb2" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <title>ForgePath</title>
+  <rect x="1" y="1" width="126" height="126" rx="27" fill="#26352f" stroke="#9ca89f" stroke-width="2"/>
+  <path d="M32 96V32H96L80 48H48V64H80L64 80H48V96Z" fill="#faf7ef"/>
+</svg>

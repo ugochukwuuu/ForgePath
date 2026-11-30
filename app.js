@@ -14,6 +14,13 @@ const unlocked=i=>practiceUnlocked(lessons[i],state);
 const nextLesson=()=>lessons.find((l,i)=>!mastered(l)&&unlocked(i))||lessons[0];
 const entry=l=>state[l.id]??={};
 const tabs=[['story','Read the story'],['concept','Make the connection'],['quiz','Reason it through'],['lab','Try it in code']];
+const FONT_KEY='forgepath-font';
+function applyFont(font){
+  const choice=font==='editorial'?'editorial':'twitter';
+  document.documentElement.dataset.font=choice;
+  document.querySelectorAll('[data-font-choice]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.fontChoice===choice)));
+  try{storage?.setItem(FONT_KEY,choice)}catch{}
+}
 function save(){try{storage.setItem(KEY,JSON.stringify(state))}catch{$('storage-status').textContent='Storage unavailable · keep this page open'}}
 function status(l){return mastered(l)?'Passed':!practiceUnlocked(l,state)?'Read now · practice later':state[l.id]?.code||state[l.id]?.quizPassed||state[l.id]?.labPassed?'In progress':'Ready to practise'}
 function shell(title,subtitle){
@@ -87,6 +94,7 @@ document.addEventListener('click',e=>{
   if(d.stage){stage=d.stage;document.querySelectorAll('[data-stage]').forEach(b=>{b.classList.toggle('selected',b.dataset.stage===stage);b.setAttribute('aria-current',b.dataset.stage===stage?'step':'false')});renderStage();shell($('title').textContent,$('subtitle').textContent);return}
   if(d.tab){tab=d.tab;renderLesson();return}if(d.scene!==undefined){scene=Math.max(0,Math.min(l.story.length-1,Number(d.scene)));renderLesson();return}
   if(d.choice!==undefined){selected=Number(d.choice);feedback='';renderQuiz(l);return}
+  if(d.fontChoice){applyFont(d.fontChoice);return}
   if(b.id==='focus-toggle'){focusMode=!focusMode;document.body.classList.toggle('reading-focus',focusMode);b.textContent=focusMode?'Exit reading focus':'Reading focus';return}
   if(b.id==='check'){if(!practiceUnlocked(l,state))return;const ok=selected===l.answer;feedback=quizFeedback(l,selected);if(ok){recordPass(state,l.id,'quizPassed');save()}renderLesson();return}
   if(b.id==='run'){runLab();return}if(b.id==='reset'){entry(l).code=l.starter;save();$('editor').value=l.starter;syncEditor();$('output').textContent='Starter restored. Your verified progress is kept.'}
@@ -94,6 +102,8 @@ document.addEventListener('click',e=>{
 $('view').addEventListener('input',e=>{if(e.target.id!=='editor')return;entry(lessons.find(l=>l.id===current)).code=e.target.value;save();syncEditor();$('draft-status').textContent='Draft saved'});
 $('view').addEventListener('scroll',e=>{if(e.target.id==='editor')syncEditor()},true);
 $('view').addEventListener('keydown',e=>{if(e.target.id!=='editor')return;if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();runLab()}if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();e.target.setRangeText('  ',e.target.selectionStart,e.target.selectionEnd,'end');e.target.dispatchEvent(new Event('input',{bubbles:true}))}});
+let savedFont='twitter';try{savedFont=storage?.getItem(FONT_KEY)||'twitter'}catch{}
+applyFont(savedFont);
 if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{$('offline-status').textContent='Ready for offline reading'}).catch(()=>{$('offline-status').textContent='Offline cache unavailable'});
 try{const p=JSON.parse(storage.getItem('forgepath-place'));if(p&&lessons.some(l=>l.id===p.id)&&tabs.some(([k])=>k===p.tab)){tab=p.tab;scene=Math.max(0,Math.min(lessons.find(l=>l.id===p.id).story.length-1,Number(p.scene)||0));openLesson(p.id,true)}}catch{}
 if(!current)home();

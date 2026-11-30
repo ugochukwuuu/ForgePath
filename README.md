@@ -22,7 +22,7 @@ Open http://localhost:4173. If that port is occupied, set `$env:PORT='4174'` bef
 - Highlighted JavaScript editing with immediate draft saving, tab indentation, Ctrl/Command + Enter, reset and individual test feedback.
 - Mastery requires both reasoning and code checks, in either order. Existing v1 local progress and drafts are retained. The last lesson section and story page resume after reloading.
 - A disposable Web Worker inside an opaque-origin sandboxed iframe. A two-second parent timeout removes the runner, keeping accidental infinite loops off the UI thread. The frame's CSP restricts network access and results are escaped before rendering. Grading rejects mutated input and compares objects independently of property insertion order.
-- Versioned offline caching of all application files, content modules, grading code and active illustrations. `asset-manifest.json` currently contains 174 entries. Only caches prefixed `forgepath-` are retired.
+- Versioned offline caching of all application files, content modules, grading code and active illustrations. `asset-manifest.json` currently contains 176 entries. Only caches prefixed `forgepath-` are retired.
 
 ## Complementary explanations
 
